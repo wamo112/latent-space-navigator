@@ -5,5 +5,5 @@ import react from '@vitejs/plugin-react'
 // Change to '/repo-name/' if deploying to a subdirectory
 export default defineConfig({
   plugins: [react()],
-  base: './',
+  base: '/latent-space-navigator/',
 })
