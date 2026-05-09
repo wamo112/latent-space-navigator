@@ -1,0 +1,163 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg:      #050A0F;
+    --surface: #0A1420;
+    --border:  rgba(0, 200, 255, 0.1);
+    --blue:    #00C8FF;
+    --emerald: #1D9E75;
+    --purple:  #7F77DD;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: #E2EDF7;
+    font-family: 'Syne', sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(0, 200, 255, 0.2);
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  /* Animated grid background */
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(0, 200, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 200, 255, 0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    animation: gridScroll 20s linear infinite;
+  }
+
+  /* Glassmorphism card */
+  .glass-card {
+    background: rgba(10, 20, 35, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(0, 200, 255, 0.1);
+    border-radius: 16px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .glass-card:hover {
+    border-color: rgba(0, 200, 255, 0.25);
+    box-shadow: 0 0 30px rgba(0, 200, 255, 0.05);
+  }
+
+  /* Terminal text */
+  .terminal-text {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    line-height: 1.9;
+  }
+
+  /* Neon glow text */
+  .glow-blue {
+    color: #00C8FF;
+    text-shadow: 0 0 30px rgba(0, 200, 255, 0.5);
+  }
+
+  .glow-emerald {
+    color: #1D9E75;
+    text-shadow: 0 0 30px rgba(29, 158, 117, 0.4);
+  }
+
+  .glow-purple {
+    color: #7F77DD;
+    text-shadow: 0 0 30px rgba(127, 119, 221, 0.4);
+  }
+
+  /* Section tag */
+  .sec-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: #1D9E75;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .sec-tag::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(29, 158, 117, 0.2);
+  }
+}
+
+@layer utilities {
+  .font-mono { font-family: 'Space Mono', monospace; }
+}
+
+/* Scan line animation */
+@keyframes scan {
+  0%, 100% { top: 0; opacity: 0; }
+  10%       { opacity: 0.3; }
+  90%       { opacity: 0.3; }
+  50%       { top: 100%; }
+}
+
+.scan-line {
+  animation: scan 6s ease-in-out infinite;
+}
+
+/* Grid background scroll */
+@keyframes gridScroll {
+  from { background-position: 0 0; }
+  to   { background-position: 40px 40px; }
+}
+
+/* Probe pulse ring */
+@keyframes probeRing {
+  0%   { transform: scale(0.8); opacity: 0.8; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+.probe-ring {
+  animation: probeRing 1.5s ease-out infinite;
+}
+
+/* Neural pulse on anchor stars */
+@keyframes anchorPulse {
+  0%   { transform: scale(1);   opacity: 1; }
+  100% { transform: scale(3.5); opacity: 0; }
+}
+
+.anchor-pulse {
+  animation: anchorPulse 0.8s ease-out forwards;
+}
+
+/* Typewriter cursor blink */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+.cursor-blink {
+  animation: blink 1s step-end infinite;
+}
